@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رحلة في مصر العريقة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'El Messiri';font-weight:500;font-display:swap;src:url(fonts/el-messiri-arabic-500-normal.woff2) format('woff2')}
+@font-face{font-family:'El Messiri';font-weight:700;font-display:swap;src:url(fonts/el-messiri-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:400;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Naskh Arabic';font-weight:600;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-600-normal.woff2) format('woff2')}
+#load{animation:loadout .8s ease 6s forwards}
+@keyframes loadout{to{opacity:0;visibility:hidden;pointer-events:none}}
 /* VOICE: a clear, warm documentary in Egyptian Arabic; every fact is real
    IDEA: a flight over Egypt; a real Cairo door opens onto the sky and a plane carries you from monument to monument
    PICTURE: real photographs that you land into, an aerial map of the Nile you fly over, clouds on every take-off and landing
@@ -187,7 +190,7 @@ details.cr a{color:inherit}
  .wm{top:13vh}
  .stat b{font-size:48px}
 }
-@media(max-width:760px),(pointer:coarse){.grain,.flash{display:none}.layer.blur>img{filter:brightness(.45)}.door .bgfill{filter:brightness(.4)}.pass,.map,#pp,#snd{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.pass{background:rgba(13,10,8,.88)}.stage,.shade{height:100lvh;bottom:auto}}
+@media(max-width:760px),(pointer:coarse){.grain,.flash{display:none}.layer.blur>img{filter:brightness(.45)}.door .bgfill{filter:brightness(.4)}.pass,.map,#pp,#snd{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.pass{background:rgba(13,10,8,.88)}}
 @media(prefers-reduced-motion:reduce){.layer>img{transform:none!important}.hero h2 .w,.knock{animation:none}}
 @media(min-width:761px){.door .frame{left:27%}}
 @media(max-width:760px){.door .frame{height:70%}.hero .story{display:none}.hero h2{font-size:40px}.facts b{font-size:26px}}
@@ -195,6 +198,7 @@ details.cr a{color:inherit}
 </head>
 <body>
 <div id="load" role="status"><p>بنجهّز الطيارة…</p></div>
+<script>setTimeout(function(){var l=document.getElementById("load");if(l){l.style.transition="opacity .6s";l.style.opacity=0;setTimeout(function(){l&&l.parentNode&&l.parentNode.removeChild(l)},700)}},4000)</script>
 <div id="prog" aria-hidden="true"></div>
 <header class="brand"><b>رحلة في مصر العريقة</b><small>أماكن حقيقية · حكايات حقيقية</small></header>
 <button id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9Z"/><path id="sndw" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" opacity=".35"/></svg><span>شغّل الموسيقى والراوي</span></button>
@@ -465,10 +469,10 @@ details.cr a{color:inherit}
 <div id="track"></div>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <script>
-{
+try{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOB=matchMedia('(max-width: 760px)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -806,7 +810,7 @@ function motes(time){if(RM||motesOp<.01){if(mc.dataset.on){mctx.clearRect(0,0,mc
 const loop=n=>{tick(n);motes(n/1000);requestAnimationFrame(loop)};requestAnimationFrame(loop);
 const hide=()=>{const l=$('#load');if(!l)return;l.style.opacity=0;setTimeout(()=>l.remove(),850)};
 const di=$('.door .frame>img');if(di.complete)hide();else{di.addEventListener('load',hide);setTimeout(hide,2500)}
-}
+}catch(e){console.error(e);var L=document.getElementById("load");if(L)L.remove()}
 </script>
 </body>
 </html>
